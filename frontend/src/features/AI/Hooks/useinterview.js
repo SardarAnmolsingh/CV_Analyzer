@@ -1,4 +1,4 @@
-import { generateReport,getInterviewbyId,getAllinterviewReports } from "../Services/interview.api"
+import { generateReport,getInterviewbyId,getAllinterviewReports,Logout } from "../Services/interview.api"
 import { useContext, useEffect } from "react"
 import { InterviewContext } from "../interview.context"
 import { useParams } from "react-router"
@@ -61,6 +61,30 @@ export const useInterview = () => {
         return response.interviewReports
     }
 
+
+    const logout = async ()=> {
+        setLoading(true)
+        let response = null
+        try{
+            response = await Logout()
+            console.log("this is the value of the response in the hook",response)
+            if(response){
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                
+            }
+            else{
+                console.log("there is issue in the response in the hook ")
+            }
+
+        }catch(e){
+         console.log("there is error in the value of the response in the hook      ",e)
+        }finally{
+            setLoading(false)
+        }
+        return response
+    }
+
     // useEffect(() => {
     //     if (interviewId) {
     //         getReportById(interviewId)
@@ -69,5 +93,5 @@ export const useInterview = () => {
     //     }
     // }, [ interviewId ])
 
-    return { loading, report, reports, GenerateReport, getReportById, getReports, }
+    return { loading, report, reports, GenerateReport, getReportById, getReports, logout}
 };

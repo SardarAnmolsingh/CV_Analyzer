@@ -3,6 +3,7 @@ import { useInterview } from '../Hooks/useinterview';
 import { useNavigate } from 'react-router';
 import Loading from './Loading';
 
+
 export default function ProfileForm() {
 
   const {loading,GenerateReport,reports} = useInterview()
@@ -17,9 +18,9 @@ export default function ProfileForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const resumefile = resumeInputRef.current.files[ 0 ]
-    console.log({ Jobdescription, selfDescription, resumefile });
+   
     const data = await GenerateReport({ Jobdescription, selfDescription, resumefile })
-    console.log(data)
+    
     navigate(`/interview/${data._id}`)
     
   };
@@ -31,6 +32,8 @@ export default function ProfileForm() {
   }
 
   return (
+    <>
+    
     <div className="min-h-screen bg-neutral-950 flex items-center justify-center p-4">
       <form onSubmit={handleSubmit} className="w-full max-w-lg bg-neutral-900 p-6 rounded-xl border border-neutral-800 space-y-6">
         <h2 className="text-xl font-semibold text-white">Profile Setup</h2>
@@ -73,7 +76,10 @@ export default function ProfileForm() {
         >
           Submit
         </button>
+      
       </form>
+      
     </div>
+    </>
   );
 }

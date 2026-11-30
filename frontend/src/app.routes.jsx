@@ -5,6 +5,7 @@ import Protected from "./features/Auth/components/Protected"
 import Home from "./features/AI/pages/Home"
 import Interview from "./features/AI/pages/interview"
 
+
 const router = createBrowserRouter([
 
     {
@@ -22,7 +23,8 @@ const router = createBrowserRouter([
     {
         path: "/interview/:interviewId",
         element:<Protected><Interview /></Protected>
-    }
+    },
+    
 
 
 ])

@@ -45,3 +45,13 @@ export const getAllinterviewReports= async()=>{
 }
 
 
+export const Logout= async()=> {
+    
+      const response = await api.get('/api/auth/logout');
+     if(response){
+        console.log("the value of response in the service section",response)
+        return response
+     }else{
+        return console.log("there is some issue in the response of the service layer")
+     }
+  }
