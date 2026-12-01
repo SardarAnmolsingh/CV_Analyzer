@@ -1,7 +1,8 @@
 import axios from "axios"
+import {url} from "../../../config/api"
 
 const api=axios.create({
-    baseURL: "http://localhost:3000",
+    baseURL: url,
     withCredentials:true
 })
 
