@@ -16,7 +16,7 @@ export const useAuth = () => {
         try {
             const data = await login({ email, password })
             
-            setUser(data.user)
+           setUser(data.user)
         } catch (e) {
             console.log(e)
         } finally {
@@ -40,6 +40,7 @@ export const useAuth = () => {
         setloading(true)
         try {
             const data = await logout()
+            console.log(data)
             setUser(null)
         } catch (e) {
             console.log(e)
@@ -50,7 +51,7 @@ export const useAuth = () => {
 
     }
 
-useEffect(() => {
+    useEffect(() => {
         const getandsetfunc = async () => {
 
             try {

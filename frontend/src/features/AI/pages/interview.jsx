@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useInterview } from "../Hooks/useinterview";
 import Loading from "../pages/Loading";
+import {useAuth} from "../../Auth/Hooks/useAuth"
 
 
 const NAV_ITEMS = [
@@ -154,9 +155,10 @@ const RoadMapDay = ({ day }) => (
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
   const [activeNav, setActiveNav] = useState("technical");
-  const { report, getReportById, loading, getResumePdf, logout } = useInterview();
+  const { report, getReportById, loading, getResumePdf } = useInterview();
   const { interviewId } = useParams();
   const  navigate=useNavigate()
+  const { handlelogout }=useAuth();
 
   useEffect(() => {
     if (interviewId) {
@@ -172,9 +174,9 @@ const Interview = () => {
     );
   }
 
- const logoutfunction= async(e)=>{
+ const logoutfunction= async()=>{
   
-  const response = await logout()
+  const response = await handlelogout()
   console.log("this response is of interview component",response);
   navigate('/login')
 }

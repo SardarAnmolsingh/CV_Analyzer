@@ -12,7 +12,7 @@ authroute.post('/register',controller.registeruser)
 
 
 
-authroute.get('/logout',controller.logout)
+authroute.post('/logout',controller.logout)
 
 
 

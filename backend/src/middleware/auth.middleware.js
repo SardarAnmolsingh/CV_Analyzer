@@ -3,6 +3,9 @@ const tokenblacklist = require("../models/blacklist.model")
 
 
 async function authuser(req, res, next) {
+    
+    
+    try {
     const token = await req.cookies.token
 
 
@@ -20,7 +23,6 @@ async function authuser(req, res, next) {
         })
     }
 
-    try {
         const decoded = await jwt.verify(token, process.env.jwt_secret)
         req.user = decoded
         next()
