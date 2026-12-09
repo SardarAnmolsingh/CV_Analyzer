@@ -21,7 +21,7 @@ export const useInterview = () => {
         let response = null
         try {
             response = await generateReport({ Jobdescription, selfDescription, resumefile })
-            console.log(response.finalReport)
+          
             setReport(response.finalReport)
         } catch (error) {
             console.log(error)
@@ -37,7 +37,7 @@ export const useInterview = () => {
         let response = null
         try {
             response = await getInterviewbyId(interviewId)
-             console.log(response)
+            
             setReport(response.report)
         } catch (error) {
             console.log(error)

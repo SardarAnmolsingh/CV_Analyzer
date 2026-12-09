@@ -56,7 +56,7 @@ async function loginuser(req, res) {
     const user = await usermodel.findOne({
         $or: [{ username }, { email }]
     })
-    console.log (user)
+    
 
     if (!user) {
         return res.status(401).json({

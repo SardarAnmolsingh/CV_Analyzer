@@ -19,7 +19,7 @@ export async function register({username,email,password}) {
 export async function login({email,password}) {
     try {
         const response = await api.post('/api/auth/login', {email, password },{ withCredentials: true })
-        console.log(response)
+        
         return response.data
     } catch (e) {
         console.log(e)
