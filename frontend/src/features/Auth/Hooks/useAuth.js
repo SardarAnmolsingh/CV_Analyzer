@@ -40,7 +40,7 @@ export const useAuth = () => {
         setloading(true)
         try {
             const data = await logout()
-            console.log(data)
+            
             setUser(null)
         } catch (e) {
             console.log(e)
@@ -57,7 +57,7 @@ export const useAuth = () => {
             try {
                 const data = await  getme()
                 setUser(data.user)
-                console.log(data.user)
+               
             } catch (e) {
                 console.log(e)
             } finally {

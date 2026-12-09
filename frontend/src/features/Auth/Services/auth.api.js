@@ -38,8 +38,8 @@ export async function logout() {
 
 export async function getme(){
     try{
-      const response = await api.get('/api/auth/get-me',{withCredentials:true})
-      
+      const response = await api.get('/api/auth/get-me', { withCredentials:  true })
+     
       return response.data
     }catch(e){
         console.log(e)
